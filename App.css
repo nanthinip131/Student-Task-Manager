@@ -1,0 +1,103 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f4ff;
+  color: #26304a;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 35px auto;
+}
+
+header {
+  background: linear-gradient(120deg, #4338ca, #2563eb);
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px #c7c9ed;
+}
+
+header h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+}
+
+header p {
+  margin: 0;
+}
+
+h2 {
+  color: #4338ca;
+  margin-top: 30px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card, .task-form {
+  background: white;
+  padding: 24px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(50, 50, 100, 0.08);
+}
+
+.dashboard .card {
+  text-align: center;
+  border-bottom: 4px solid #635bdb;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+  width: 100%;
+  display: block;
+  padding: 13px;
+  margin: 12px 0 20px;
+  border: 1px solid #d5d9eb;
+  border-radius: 9px;
+  font-size: 15px;
+  background: #fafaff;
+}
+
+.task-form textarea {
+  min-height: 100px;
+}
+
+.task-form label {
+  font-weight: bold;
+}
+
+button {
+  background: #5145cd;
+  color: white;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:hover {
+  background: #3025a0;
+}
+
+@media (max-width: 650px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    width: 94%;
+  }
+}
