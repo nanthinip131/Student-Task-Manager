@@ -3,27 +3,29 @@ const router = express.Router();
 
 const Task = require("../models/Task");
 
-// 1. Add Task
+// Add Task
 router.post("/", async (req, res) => {
   try {
     const task = await Task.create(req.body);
     res.status(201).json(task);
   } catch (error) {
+    console.error("Add Task Error:", error);
     res.status(400).json({ message: error.message });
   }
 });
 
-// 2. Get All Tasks
+// Get All Tasks
 router.get("/", async (req, res) => {
   try {
     const tasks = await Task.find().sort({ createdAt: -1 });
     res.json(tasks);
   } catch (error) {
+    console.error("Get Tasks Error:", error);
     res.status(500).json({ message: error.message });
   }
 });
 
-// 3. Get Single Task
+// Get Single Task
 router.get("/:id", async (req, res) => {
   try {
     const task = await Task.findById(req.params.id);
@@ -38,7 +40,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// 4. Update Task
+// Update Task
 router.put("/:id", async (req, res) => {
   try {
     const task = await Task.findByIdAndUpdate(
@@ -57,7 +59,7 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// 5. Delete Task
+// Delete Task
 router.delete("/:id", async (req, res) => {
   try {
     const task = await Task.findByIdAndDelete(req.params.id);
@@ -68,7 +70,7 @@ router.delete("/:id", async (req, res) => {
 
     res.json({ message: "Task deleted successfully" });
   } catch (error) {
-    res.status(400).json({ message: "Invalid task ID" });
+    res.status(400).json({ message: error.message });
   }
 });
 
